@@ -23,7 +23,7 @@ export class MeetGeekTrigger implements INodeType {
 		outputs: [NodeConnectionType.Main],
 		credentials: [
 			{
-				name: 'meetGeekApi',
+				name: 'meetGeekTriggerApi',
 				required: true,
 			},
 		],
@@ -64,17 +64,6 @@ export class MeetGeekTrigger implements INodeType {
 				required: true,
 				description: 'Name for this webhook flow',
 			},
-			{
-				displayName: 'Make Token (Use This One Until N8n Integration Card Will Be Added)',
-				name: 'makeToken',
-				typeOptions: {
-					password: true,
-				},
-				type: 'string',
-				default: '',
-				required: true,
-				description: 'Generate your token by going to [Integrations](https://app.meetgeek.ai/integrations) -> Make API Card',
-			},
 		],
 	};
 
@@ -92,11 +81,10 @@ export class MeetGeekTrigger implements INodeType {
 			},
 			async create(this: IHookFunctions): Promise<boolean> {
 				const webhookData = this.getWorkflowStaticData('node');
-				const credentials = await this.getCredentials('meetGeekApi');
+				const credentials = await this.getCredentials('meetGeekTriggerApi');
 			    const webhookUrl = this.getNodeWebhookUrl('default') as string;
 				const eventType = this.getNodeParameter('eventType') as string;
 				const name = this.getNodeParameter('name') as string;
-				const makeToken = this.getNodeParameter('makeToken') as string;
 
 				const baseUrl = credentials.token.toString().startsWith('us-')
 					? 'https://us.meetgeek.ai'
@@ -108,15 +96,13 @@ export class MeetGeekTrigger implements INodeType {
 					name: name,
 				};
 
-				const headers = {
-					"MAKE-TOKEN": makeToken
-				};
-
 				const options = {
 					method: 'POST',
-					headers: headers,
 					qs: {},
-					uri: `${baseUrl}/integrations/make/subscribe`,
+					headers: {
+						'N8N-TOKEN': credentials.token,
+					},
+					uri: `${baseUrl}/integrations/n8n/subscribe`,
 					body,
 					json: true,
 					useQuerystring: true,
@@ -136,12 +122,7 @@ export class MeetGeekTrigger implements INodeType {
 			},
 			async delete(this: IHookFunctions): Promise<boolean> {
 				const webhookData = this.getWorkflowStaticData('node');
-				const credentials = await this.getCredentials('meetGeekApi');
-				const makeToken = this.getNodeParameter('makeToken') as string;
-
-				const headers = {
-					"MAKE-TOKEN": makeToken
-				};
+				const credentials = await this.getCredentials('meetGeekTriggerApi');
 
 				if (webhookData.webhookId !== undefined) {
 					const baseUrl = credentials.token.toString().startsWith('us-')
@@ -154,9 +135,11 @@ export class MeetGeekTrigger implements INodeType {
 
 					const options = {
 						method: 'DELETE',
-						headers: headers,
 						qs: {},
-						uri: `${baseUrl}/integrations/make/unsubscribe`,
+						headers: {
+						'N8N-TOKEN': credentials.token,
+					     },
+						uri: `${baseUrl}/integrations/n8n/unsubscribe`,
 						body,
 						json: true,
 						useQuerystring: true,

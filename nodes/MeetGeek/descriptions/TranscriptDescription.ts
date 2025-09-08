@@ -18,12 +18,6 @@ export const transcriptOperations: INodeProperties[] = [
 						description: 'Get list of transcripts for a meeting',
 						action: 'Get many transcripts',
 					},
-					{
-						name: 'Get',
-						value: 'getTranscript',
-						description: 'Get a transcript by ID',
-						action: 'Get transcript',
-					},
 				],
 				default: 'getManyTranscripts',
 			},

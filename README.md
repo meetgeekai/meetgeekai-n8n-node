@@ -1,4 +1,4 @@
-# n8n-nodes-meetgeekai
+# n8n-nodes-meetgeek
 
 This is an n8n community node that lets you use MeetGeek in your n8n workflows.
 

@@ -1,6 +1,6 @@
 {
-  "name": "n8n-nodes-meetgeekai",
-  "version": "0.1.2",
+  "name": "n8n-nodes-meetgeek",
+  "version": "0.1.4",
   "description": "n8n node for MeetGeek integration",
   "keywords": [
     "n8n-community-node-package"
@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/anemesMakeitfuture/n8n-nodes-meetgeekai.git"
+    "url": "https://github.com/meetgeekai/meetgeekai-n8n-node.git"
   },
   "engines": {
     "node": ">=20.15"
@@ -33,7 +33,8 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/MeetGeekApi.credentials.js"
+      "dist/credentials/MeetGeekApi.credentials.js",
+      "dist/credentials/MeetGeekTriggerApi.credentials.js"
     ],
     "nodes": [
       "dist/nodes/MeetGeek/MeetGeek.node.js",
@@ -41,6 +42,7 @@
     ]
   },
   "devDependencies": {
+    "@types/node": "^24.3.0",
     "@typescript-eslint/parser": "~8.32.0",
     "eslint": "^8.57.0",
     "eslint-plugin-n8n-nodes-base": "^1.16.3",
