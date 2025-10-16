@@ -5,7 +5,7 @@ import {
 	INodeTypeDescription,
 	NodeConnectionType,
 	IDataObject,
-	IRequestOptions,
+	IHttpRequestOptions,
 	NodeApiError,
 } from 'n8n-workflow';
 
@@ -108,13 +108,13 @@ export class MeetGeek implements INodeType {
 							method: 'GET',
 							qs: {},
 							baseURL: baseURL,
-							uri: `/v1/meetings/${meetingId}`,
+							url: `/v1/meetings/${meetingId}`,
 							body: {},
 							json: true,
 							useQuerystring: true,
-						} as IRequestOptions;
+						} as IHttpRequestOptions;
 
-						responseData = await this.helpers.requestWithAuthentication.call(
+						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'meetGeekApi',
 							options,
@@ -129,13 +129,13 @@ export class MeetGeek implements INodeType {
 							method: 'GET',
 							qs: {},
 							baseURL: baseURL,
-							uri: `/v1/meetings/${meetingId}/summary`,
+							url: `/v1/meetings/${meetingId}/summary`,
 							body: {},
 							json: true,
 							useQuerystring: true,
-						} as IRequestOptions;
+						} as IHttpRequestOptions;
 
-						responseData = await this.helpers.requestWithAuthentication.call(
+						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'meetGeekApi',
 							options,
@@ -163,15 +163,15 @@ export class MeetGeek implements INodeType {
 								method: 'GET',
 								qs,
 								baseURL: baseURL,
-								uri: `/v1/meetings`,
+								url: `/v1/meetings`,
 								body: {},
 								json: true,
 								useQuerystring: true,
-							} as IRequestOptions;
+							} as IHttpRequestOptions;
 
 
 
-							const pageData = await this.helpers.requestWithAuthentication.call(
+							const pageData = await this.helpers.httpRequestWithAuthentication.call(
 								this,
 								'meetGeekApi',
 								options,
@@ -218,13 +218,13 @@ export class MeetGeek implements INodeType {
 							method: 'POST',
 							qs: {},
 							baseURL: baseURL,
-							uri: `/v1/upload`,
+							url: `/v1/upload`,
 							body,
 							json: true,
 							useQuerystring: true,
-						} as IRequestOptions;
+						} as IHttpRequestOptions;
 
-						responseData = await this.helpers.requestWithAuthentication.call(
+						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'meetGeekApi',
 							options,
@@ -256,14 +256,14 @@ export class MeetGeek implements INodeType {
 								method: 'GET',
 								qs,
 								baseURL: baseURL,
-								uri: `/v1/meetings/${meetingId}/highlights`,
+								url: `/v1/meetings/${meetingId}/highlights`,
 								body: {},
 								json: true,
 								useQuerystring: true,
-							} as IRequestOptions;
+							} as IHttpRequestOptions;
 
 
-							const pageData = await this.helpers.requestWithAuthentication.call(
+							const pageData = await this.helpers.httpRequestWithAuthentication.call(
 								this,
 								'meetGeekApi',
 								options,
@@ -301,15 +301,15 @@ export class MeetGeek implements INodeType {
 							method: 'GET',
 							qs,
 							baseURL: baseURL,
-							uri: `/v1/teams`,
+							url: `/v1/teams`,
 							body: {},
 							json: true,
 							useQuerystring: true,
-						} as IRequestOptions;
+						} as IHttpRequestOptions;
 
 
 
-						responseData = await this.helpers.requestWithAuthentication.call(
+						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'meetGeekApi',
 							options,
@@ -325,15 +325,15 @@ export class MeetGeek implements INodeType {
 							method: 'GET',
 							qs: {},
 							baseURL: baseURL,
-							uri: `/v1/teams/${teamId}/meetings`,
+							url: `/v1/teams/${teamId}/meetings`,
 							body: {},
 							json: true,
 							useQuerystring: true,
-						} as IRequestOptions;
+						} as IHttpRequestOptions;
 
 
 
-						responseData = await this.helpers.requestWithAuthentication.call(
+						responseData = await this.helpers.httpRequestWithAuthentication.call(
 							this,
 							'meetGeekApi',
 							options,
@@ -364,15 +364,15 @@ export class MeetGeek implements INodeType {
 								method: 'GET',
 								qs,
 								baseURL: baseURL,
-								uri: `/v1/meetings/${meetingId}/transcript`,
+								url: `/v1/meetings/${meetingId}/transcript`,
 								body: {},
 								json: true,
 								useQuerystring: true,
-							} as IRequestOptions;
+							} as IHttpRequestOptions;
 
 
 
-							const pageData = await this.helpers.requestWithAuthentication.call(
+							const pageData = await this.helpers.httpRequestWithAuthentication.call(
 								this,
 								'meetGeekApi',
 								options,

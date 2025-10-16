@@ -4,7 +4,7 @@ import type {
 	INodeType,
 	INodeTypeDescription,
 	IWebhookResponseData,
-	IRequestOptions,
+	IHttpRequestOptions,
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionType } from 'n8n-workflow';
 
@@ -102,15 +102,15 @@ export class MeetGeekTrigger implements INodeType {
 					headers: {
 						'N8N-TOKEN': credentials.token,
 					},
-					uri: `${baseUrl}/integrations/n8n/subscribe`,
+					url: `${baseUrl}/integrations/n8n/subscribe`,
 					body,
 					json: true,
 					useQuerystring: true,
-				} as IRequestOptions;
+				} as IHttpRequestOptions;
 
 
 
-					const responseData = await this.helpers.request(options);
+					const responseData = await this.helpers.httpRequest(options);
 
 
 					if (responseData.id === undefined) {
@@ -139,15 +139,15 @@ export class MeetGeekTrigger implements INodeType {
 						headers: {
 						'N8N-TOKEN': credentials.token,
 					     },
-						uri: `${baseUrl}/integrations/n8n/unsubscribe`,
+						url: `${baseUrl}/integrations/n8n/unsubscribe`,
 						body,
 						json: true,
 						useQuerystring: true,
-					} as IRequestOptions;
+					} as IHttpRequestOptions;
 
 					try {
 
-						await this.helpers.request(options);
+						await this.helpers.httpRequest(options);
 
 					} catch (error) {
 						return false;
